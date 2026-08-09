@@ -40,6 +40,7 @@ if (!process.env.OPENAI_API_KEY && !process.env.OLLAMA_BASE_URL) {
 
 const { DEMO_EMAILS } = await import("../src/lib/demo-emails.ts");
 const { runInvoiceAgent } = await import("../src/lib/agent/triage.ts");
+const { getLlmStatus } = await import("../src/lib/agent/llm.ts");
 
 if (DEMO_EMAILS.length !== 20) {
   console.error(
@@ -62,7 +63,7 @@ const vendorHint = (from) =>
   from.replace(/<.*>/, "").replace(/"/g, "").trim() || "—";
 
 console.log(
-  `Running ${DEMO_EMAILS.length} emails through runInvoiceAgent (model=${process.env.OPENAI_MODEL || "default"})…\n`,
+  `Running ${DEMO_EMAILS.length} emails through runInvoiceAgent (model=${getLlmStatus().model})…\n`,
 );
 
 let invoices;
