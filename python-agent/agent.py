@@ -58,7 +58,8 @@ def get_openai_client() -> tuple[OpenAI, str]:
             api_key=os.environ["OVERMIND_API_KEY"],
             base_url="https://api.overmindlab.ai/api/v1",
         )
-        model = os.environ.get("OPENAI_MODEL", "ft-1b4b9f25-qwen3-5-9b")
+        # Ledgerline Invoice Triage Agent — Overmind alias
+        model = "overmind/cac5e16d-363d-4c1e-8534-fb1b48273a77"
         return client, model
 
     base = (os.environ.get("OLLAMA_BASE_URL") or "http://127.0.0.1:11434").rstrip("/")
