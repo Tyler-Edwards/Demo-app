@@ -37,7 +37,8 @@ export const getLlmEndpoint = (): LlmEndpoint => {
     return {
       provider: "openai",
       url: "https://api.overmindlab.ai/api/v1/chat/completions",
-      model: process.env.OPENAI_MODEL || "ft-1b4b9f25-qwen3-5-9b",
+      // Invoice App — Overmind alias, retargeted from the dashboard
+      model: "overmind/539a9aec-82f3-422e-9e4f-2807ba968fb9",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${process.env.OVERMIND_API_KEY}`,

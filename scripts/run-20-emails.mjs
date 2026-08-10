@@ -62,7 +62,7 @@ const vendorHint = (from) =>
   from.replace(/<.*>/, "").replace(/"/g, "").trim() || "—";
 
 console.log(
-  `Running ${DEMO_EMAILS.length} emails through runInvoiceAgent (model=${process.env.OPENAI_MODEL || "default"})…\n`,
+  `Running ${DEMO_EMAILS.length} emails through runInvoiceAgent…\n`,
 );
 
 let invoices;
